@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1b3032">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="策略复盘室">
+<meta name="description" content="用原始材料与匿名盲测复盘经典宏观策略。沿历史时点重建价格、约束与决策，并导出 AI 四维错因审计包。">
+<title>策略复盘室 · 宏观交易与盲测档案</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%231b3032'/%3E%3Cg transform='rotate(-3 16 16)'%3E%3Crect x='5' y='5' width='22' height='22' fill='none' stroke='%23c9d8ba' stroke-width='1.5'/%3E%3Crect x='9' y='16' width='3' height='7' fill='%23d3dcbf'/%3E%3Crect x='14.5' y='12' width='3' height='11' fill='%23d3dcbf'/%3E%3Crect x='20' y='8' width='3' height='15' fill='%23d3dcbf'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="mast">
+  <div class="shell mastrow">
+    <a href="#catalog" class="brand">
+      <span class="logo" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="brand-text">策略复盘室</span>
+    </a>
+    <span class="mastsub">宏观交易与盲测档案</span>
+    <div class="mast-actions">
+      <button id="blindToggle" class="blind-toggle" type="button" aria-pressed="true" title="切换匿名盲测模式">
+        <span class="blind-dot" aria-hidden="true"></span>
+        <span class="blind-label">盲测</span>
+      </button>
+      <button id="bookBtn" class="book-open" type="button">我的底稿 <span id="bookCount">0</span></button>
+    </div>
+  </div>
+</header>
+
+<main class="shell">
+  <nav class="catalog" id="catalog" aria-label="选择历史案例"></nav>
+
+  <section class="hero">
+    <div class="hero-meta">
+      <span id="strategy"></span>
+      <span class="metaline" aria-hidden="true"></span>
+      <span id="market"></span>
+    </div>
+    <h1 id="title"></h1>
+    <p id="intro"></p>
+    <div class="hero-bottom">
+      <span id="role"></span>
+      <div id="mode" class="seg" role="group" aria-label="阅读方式">
+        <button type="button" data-mode="replay">逐时点推演</button>
+        <button type="button" data-mode="read">通读历史</button>
+      </div>
+    </div>
+  </section>
+
+  <nav class="timeline" id="timeline" aria-label="历史时点"></nav>
+
+  <div id="stageReplays">
+    <section class="spread">
+      <article class="brief paper">
+        <div class="kicker"><i></i><span>时点档案</span></div>
+        <div class="dateline" id="asOf"></div>
+        <h2 id="stageTitle" tabindex="-1"></h2>
+        <p class="known" id="known"></p>
+        <div class="tension">
+          <h3>核心矛盾</h3>
+          <p id="tension"></p>
+        </div>
+        <details class="sources" id="stageSourcesWrap">
+          <summary id="stageSourcesSummary">核查本时点的原始材料</summary>
+          <div id="stageSources"></div>
+        </details>
+      </article>
+
+      <section class="chartpanel paper">
+        <div class="chart-top">
+          <div class="kicker"><i></i><span>历史观测</span></div>
+          <div class="seg small" role="group" aria-label="观测视图">
+            <button type="button" id="plotBtn" aria-pressed="true">图表</button>
+            <button type="button" id="tableBtn" aria-pressed="false">数据表</button>
+          </div>
+        </div>
+        <h2 id="chartTitle"></h2>
+        <div class="legend" id="legend"></div>
+        <div id="plot"></div>
+        <div id="table" hidden></div>
+        <p class="chartnote" id="chartNote"></p>
+      </section>
+    </section>
+
+    <details id="model" class="model paper"></details>
+    <section id="decision" class="decision paper" aria-labelledby="decisionTitle"></section>
+  </div>
+
+  <article id="reader" class="reader paper" hidden></article>
+  <section id="review" class="review paper" hidden></section>
+
+  <footer>
+    <span>策略复盘室 · 宏观交易与盲测档案</span>
+    <button id="methodBtn" type="button">资料与推演口径</button>
+  </footer>
+</main>
+
+<dialog id="dialog" aria-labelledby="modalTitle">
+  <div class="dialogbar">
+    <h2 id="modalTitle"></h2>
+    <button id="closeDialog" type="button" aria-label="关闭">×</button>
+  </div>
+  <div id="modalBody"></div>
+</dialog>
+
+<div id="live" class="sr" aria-live="polite"></div>
+
+<script src="cases.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
